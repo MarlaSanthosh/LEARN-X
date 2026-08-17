@@ -1,0 +1,1 @@
+import type {MetadataRoute} from "next";export default function manifest():MetadataRoute.Manifest{return {name:"LEARN-X",short_name:"LEARN-X",start_url:"/student",display:"standalone",theme_color:"#5b5bd6",background_color:"#f5f7fb",icons:[]}}
