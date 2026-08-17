@@ -7,73 +7,67 @@ export default function Mastery() {
         <div>
           <h1>Mastery Engine</h1>
           <p className="muted">
-            Multiple evidence points and delayed checks determine whether a
-            concept is actually mastered.
+            Continuous assessment of concept understanding and mastery.
           </p>
         </div>
       </div>
 
       <div className="grid g4">
-        {concepts.map((concept, index) => (
-          <div className="card" key={index}>
-            <span className="badge">
-              {concept.status}
-            </span>
+        {concepts.map((concept, index) => {
+          const name = String(concept[0]);
+          const mastery = Number(concept[1]);
+          const status = String(concept[2]);
 
-            <h2>{concept.name}</h2>
+          return (
+            <div className="card" key={index}>
+              <span className="badge">{status}</span>
 
-            <p className="muted">
-              Mastery score: {concept.mastery}%
-            </p>
+              <h2>{name}</h2>
 
-            <div
-              className="progress"
-              style={{ marginTop: 12 }}
-            >
-              <span
-                style={{
-                  width: `${concept.mastery}%`,
-                }}
-              />
+              <p className="muted">
+                Mastery score: {mastery}%
+              </p>
+
+              <div className="progress" style={{ marginTop: 12 }}>
+                <span style={{ width: `${mastery}%` }} />
+              </div>
+
+              <div className="model" style={{ marginTop: 16 }}>
+                <h3>Evidence Model</h3>
+
+                <div className="row">
+                  <span>Diagnostic</span>
+                  <b>{Math.min(mastery + 5, 100)}%</b>
+                </div>
+
+                <div className="row">
+                  <span>Practice</span>
+                  <b>{Math.min(mastery + 12, 100)}%</b>
+                </div>
+
+                <div className="row">
+                  <span>Delayed Assessment</span>
+                  <b>{mastery}%</b>
+                </div>
+
+                <div className="row">
+                  <span>Confidence</span>
+                  <b>{Math.min(mastery + 8, 100)}%</b>
+                </div>
+              </div>
+
+              <div style={{ marginTop: 16 }}>
+                {mastery >= 80 ? (
+                  <span className="success">✓ Mastered</span>
+                ) : (
+                  <span className="warning">
+                    Continue Learning
+                  </span>
+                )}
+              </div>
             </div>
-
-            <div className="model" style={{ marginTop: 16 }}>
-              <h3>Evidence model</h3>
-
-              <div className="row">
-                <span>Diagnostic</span>
-                <b>62%</b>
-              </div>
-
-              <div className="row">
-                <span>Practice</span>
-                <b>81%</b>
-              </div>
-
-              <div className="row">
-                <span>Delayed assessment</span>
-                <b>79%</b>
-              </div>
-
-              <div className="row">
-                <span>Confidence</span>
-                <b>84%</b>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 16 }}>
-              {concept.mastery >= 80 ? (
-                <span className="success">
-                  ✓ Mastered
-                </span>
-              ) : (
-                <span className="warning">
-                  Continue learning
-                </span>
-              )}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </main>
   );
